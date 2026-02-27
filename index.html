@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pachamama Culiparri — Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tierra: #3d2b1f;
+      --verde: #4a6741;
+      --verde-claro: #7a9e6f;
+      --crema: #f5f0e8;
+      --crema-oscuro: #e8e0d0;
+      --naranja: #c8602a;
+      --naranja-claro: #f2a065;
+      --blanco: #fdfaf5;
+      --sombra: rgba(61,43,31,0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--crema);
+      color: var(--tierra);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--tierra);
+      color: var(--crema);
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 0%, rgba(200,96,42,0.25) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 100%, rgba(74,103,65,0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      position: relative;
+    }
+    header h1 em {
+      font-style: italic;
+      color: var(--naranja-claro);
+    }
+    header .subtitulo {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--crema-oscuro);
+      opacity: 0.85;
+      position: relative;
+    }
+    .info-bar {
+      background: var(--verde);
+      color: var(--crema);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 1.5rem;
+      padding: 0.7rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .info-bar span::before { margin-right: 0.3rem; }
+
+    /* ── DATOS CLIENTE ── */
+    .seccion-cliente {
+      max-width: 700px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+    }
+    .card {
+      background: var(--blanco);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 12px var(--sombra);
+      margin-bottom: 1.2rem;
+    }
+    .card-titulo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--verde);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .fila-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    @media (max-width: 480px) { .fila-inputs { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.78rem; font-weight: 500; margin-bottom: 0.3rem; color: var(--tierra); opacity: 0.7; text-transform: uppercase; letter-spacing: 0.04em; }
+    input[type="text"], input[type="tel"], input[type="email"], textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--crema-oscuro);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--tierra);
+      background: var(--blanco);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--verde-claro); }
+    textarea { resize: vertical; min-height: 70px; }
+
+    /* ── CATEGORÍAS ── */
+    .categorias-container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+    }
+
+    .categoria-titulo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--tierra);
+      padding: 0.6rem 0 0.5rem;
+      border-bottom: 2px solid var(--crema-oscuro);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .categoria-titulo .flecha {
+      margin-left: auto;
+      font-size: 0.8rem;
+      transition: transform 0.2s;
+      color: var(--verde-claro);
+    }
+    .categoria-titulo.abierta .flecha { transform: rotate(180deg); }
+
+    .productos-lista { display: none; }
+    .productos-lista.visible { display: block; }
+
+    /* ── PRODUCTO ITEM ── */
+    .producto-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 0.3rem;
+      transition: background 0.15s;
+    }
+    .producto-item:hover { background: var(--crema-oscuro); }
+    .producto-item.desactivado { opacity: 0.35; pointer-events: none; }
+
+    .producto-info { flex: 1; min-width: 0; }
+    .producto-nombre {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--tierra);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .producto-precio {
+      font-size: 0.78rem;
+      color: var(--naranja);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+    .producto-nota {
+      font-size: 0.72rem;
+      color: var(--verde-claro);
+      font-style: italic;
+    }
+
+    /* Stepper cantidad */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+    }
+    .stepper button {
+      width: 30px; height: 30px;
+      border: 1.5px solid var(--crema-oscuro);
+      background: var(--blanco);
+      color: var(--tierra);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stepper button:first-child { border-radius: 8px 0 0 8px; }
+    .stepper button:last-child { border-radius: 0 8px 8px 0; }
+    .stepper button:hover { background: var(--verde); color: var(--crema); border-color: var(--verde); }
+    .stepper input {
+      width: 42px; height: 30px;
+      border: 1.5px solid var(--crema-oscuro);
+      border-left: none; border-right: none;
+      border-radius: 0;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--tierra);
+      background: var(--blanco);
+      -moz-appearance: textfield;
+      padding: 0;
+    }
+    .stepper input::-webkit-outer-spin-button,
+    .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    /* Badge cantidad activa */
+    .producto-item.tiene-cantidad .producto-nombre { font-weight: 500; }
+    .producto-item.tiene-cantidad { background: rgba(74,103,65,0.07); }
+
+    /* Consultar badge */
+    .badge-consultar {
+      font-size: 0.7rem;
+      background: var(--crema-oscuro);
+      color: var(--tierra);
+      padding: 2px 7px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ── RESUMEN FLOTANTE ── */
+    .resumen-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--tierra);
+      color: var(--crema);
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      z-index: 100;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+    }
+    .resumen-bar.visible { transform: translateY(0); }
+    .resumen-bar .total-texto {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+    }
+    .resumen-bar .total-monto {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--naranja-claro);
+    }
+    .btn-pedido {
+      background: var(--naranja);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-pedido:hover { background: var(--naranja-claro); }
+
+    /* ── MODAL RESUMEN ── */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(61,43,31,0.6);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .overlay.visible { display: flex; }
+    .modal {
+      background: var(--blanco);
+      border-radius: 20px 20px 0 0;
+      padding: 1.5rem 1.2rem 2rem;
+      width: 100%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-titulo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--verde);
+      margin-bottom: 1rem;
+    }
+    .resumen-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--crema-oscuro);
+      font-size: 0.9rem;
+      gap: 1rem;
+    }
+    .resumen-item .ri-nombre { flex: 1; }
+    .resumen-item .ri-cant { color: var(--verde); font-weight: 500; font-size: 0.85rem; min-width: 60px; text-align: right; }
+    .resumen-item .ri-subtotal { font-weight: 500; min-width: 80px; text-align: right; }
+    .resumen-total-final {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0 0.5rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .modal-acciones {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-wsp {
+      flex: 1;
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-email {
+      flex: 1;
+      background: var(--verde);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-cerrar {
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid var(--crema-oscuro);
+      color: var(--tierra);
+      padding: 0.65rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .badge-items {
+      background: var(--naranja);
+      color: white;
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.3rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--tierra);
+      color: var(--crema);
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-top: 1rem;
+      padding-bottom: 80px;
+    }
+
+    .separador-decorativo {
+      text-align: center;
+      color: var(--verde-claro);
+      font-size: 1.2rem;
+      margin: 0.3rem 0 0.8rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Pachamama <em>Culiparri</em></h1>
+  <p class="subtitulo">Productos Agroecológicos · Cañuelas</p>
+</header>
+<div class="info-bar">
+  <span>📍 Ombú 700, La Garita</span>
+  <span>📅 Pedidos: hasta el jueves 12hs</span>
+  <span>🛍️ Retiro: sáb 10-18 / dom 10-13</span>
+</div>
+
+<!-- DATOS DEL CLIENTE -->
+<div class="seccion-cliente">
+  <div class="card">
+    <div class="card-titulo">👤 Tus datos</div>
+    <div class="fila-inputs">
+      <div>
+        <label for="nombre">Nombre y apellido *</label>
+        <input type="text" id="nombre" placeholder="Tu nombre" />
+      </div>
+      <div>
+        <label for="telefono">Teléfono / WhatsApp *</label>
+        <input type="tel" id="telefono" placeholder="11 1234-5678" />
+      </div>
+    </div>
+    <div style="margin-top:0.8rem">
+      <label for="notas">Notas o aclaraciones</label>
+      <textarea id="notas" placeholder="¿Alguna aclaración especial? ej: sin picante, corte específico..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<div class="categorias-container" id="catalogo"></div>
+
+<!-- RESUMEN FLOTANTE -->
+<div class="resumen-bar" id="resumenBar">
+  <div>
+    <div class="total-texto">Tu pedido <span id="badgeItems" class="badge-items">0</span></div>
+    <div class="total-monto" id="totalMonto">$0</div>
+  </div>
+  <button class="btn-pedido" onclick="abrirModal()">Ver y enviar →</button>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="cerrarModalSiFuera(event)">
+  <div class="modal" id="modal">
+    <div class="modal-titulo">🧺 Resumen del pedido</div>
+    <div id="listaResumen"></div>
+    <div class="resumen-total-final">
+      <span>Total</span>
+      <span id="totalFinal" style="color:var(--naranja)">$0</span>
+    </div>
+    <div class="modal-acciones">
+      <button class="btn-wsp" onclick="enviarWhatsApp()">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <button class="btn-email" onclick="enviarEmail()">
+        📧 Enviar por Email
+      </button>
+    </div>
+    <button class="btn-cerrar" onclick="cerrarModal()">← Seguir cargando</button>
+  </div>
+</div>
+
+<footer>
+  Pachamama Culiparri · Ombú 700, La Garita, Cañuelas · Rodrigo: 2227 51-9360
+</footer>
+
+<script>
+// ── Carga el JSON de productos ──
+// OPCIÓN A: archivo externo (recomendado para producción)
+// fetch('productos.json').then(r=>r.json()).then(iniciar);
+
+// OPCIÓN B: datos embebidos directamente (más simple para empezar)
+const DATA = {"negocio":{"nombre":"Productos Agroecológicos Pachamama Culiparri","direccion":"Ombú 700, Barrio La Garita, Cañuelas","telefono":"2227519360","cierre_pedido":"Jueves 12hs","retiro":"Sábado 10-18hs y Domingo 10-13hs","contacto":"Rodrigo"},"categorias":[{"id":"frutas","nombre":"Frutas de Estación","emoji":"🍎","productos":[{"id":"banana","nombre":"Banana","precio":3600,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"naranja","nombre":"Naranja","precio":2400,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"melon_rocio","nombre":"Melón Rocío de Miel","precio":null,"unidad":"consultar","activo":true,"origen":"Colonia Papa Francisco"},{"id":"melon_rosado","nombre":"Melón Rosado","precio":null,"unidad":"consultar","activo":true,"origen":"Colonia Papa Francisco"},{"id":"sandia","nombre":"Sandía","precio":null,"unidad":"consultar","activo":true,"origen":"Colonia Papa Francisco"},{"id":"pera","nombre":"Pera","precio":2800,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"manzana_gala","nombre":"Manzana Gala","precio":3000,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"manzana_verde","nombre":"Manzana Verde","precio":3500,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"uva_rosada","nombre":"Uva Rosada","precio":4000,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"palta_silvestre","nombre":"Palta Silvestre","precio":5000,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"frutilla","nombre":"Frutilla Fresca","precio":8000,"unidad":"kg","activo":true,"origen":"Colonia Papa Francisco"},{"id":"durazno","nombre":"Durazno","precio":4000,"unidad":"kg","activo":true,"origen":"Alta Red"},{"id":"brocoli","nombre":"Brócoli","precio":2500,"unidad":"cabeza grande","activo":true,"origen":"Colonia Papa Francisco"},{"id":"batata_morada","nombre":"Batata Morada","precio":1800,"unidad":"kg","activo":true,"origen":"Alta Red"}]},{"id":"verduras","nombre":"Verduras y Hortalizas","emoji":"🥦","productos":[{"id":"berenjena","nombre":"Berenjena","precio":1500,"unidad":"kg","activo":true,"nota":"Consultar por cajón"},{"id":"tomate","nombre":"Tomate","precio":2500,"unidad":"kg","activo":true,"origen":"Colonia Papa Francisco"},{"id":"cherri_perita","nombre":"Cherry Perita","precio":3000,"unidad":"kg","activo":true,"origen":"Colonia Papa Francisco"},{"id":"pepino","nombre":"Pepino","precio":1000,"unidad":"kg","activo":true,"origen":"Colonia Papa Francisco"},{"id":"kale","nombre":"Kale","precio":1500,"unidad":"paq","activo":true},{"id":"acelga","nombre":"Acelga","precio":1000,"unidad":"paq","activo":true},{"id":"rucula","nombre":"Rúcula","precio":800,"unidad":"paq","activo":true},{"id":"lechuga","nombre":"Lechuga","precio":1000,"unidad":"paq","activo":true},{"id":"puerro","nombre":"Puerro","precio":5000,"unidad":"kg","activo":true},{"id":"verdeo","nombre":"Verdeo","precio":5000,"unidad":"kg","activo":true},{"id":"repollo_blanco","nombre":"Repollo Blanco","precio":1800,"unidad":"c/u","activo":true},{"id":"repollo_colorado","nombre":"Repollo Colorado","precio":null,"unidad":"consultar","activo":false},{"id":"morron_verde","nombre":"Morrón Verde","precio":2500,"unidad":"kg","activo":true},{"id":"morron_rojo","nombre":"Morrón Rojo","precio":3800,"unidad":"kg","activo":true},{"id":"choclo","nombre":"Choclo","precio":1000,"unidad":"c/u","activo":true},{"id":"zapallito_verde","nombre":"Zapallito Verde","precio":1000,"unidad":"kg","activo":true},{"id":"zapallito_zukini","nombre":"Zapallito Zukini","precio":15000,"unidad":"kg","activo":true},{"id":"zapallo_anco","nombre":"Zapallo Anco","precio":1800,"unidad":"kg","activo":true},{"id":"zanahoria","nombre":"Zanahoria","precio":1500,"unidad":"kg","activo":true},{"id":"remolacha","nombre":"Remolacha","precio":1500,"unidad":"paq","activo":true},{"id":"radicheta","nombre":"Radicheta","precio":800,"unidad":"paq","activo":true},{"id":"albahaca","nombre":"Albahaca","precio":20000,"unidad":"paq","activo":true},{"id":"ajo","nombre":"Ajo","precio":800,"unidad":"cab","activo":true},{"id":"perejil","nombre":"Perejil","precio":500,"unidad":"paq","activo":true},{"id":"batatin_boniato","nombre":"Batatín Boniato","precio":1200,"unidad":"kg","activo":true},{"id":"cabutia","nombre":"Cabutia","precio":1800,"unidad":"kg","activo":true},{"id":"cebolla_morada","nombre":"Cebolla Morada","precio":2400,"unidad":"kg","activo":true},{"id":"cebolla_cobriza","nombre":"Cebolla Cobriza","precio":1200,"unidad":"kg","activo":true},{"id":"papa_colorada","nombre":"Papa Colorada","precio":2000,"unidad":"kg","activo":true},{"id":"papa_blanca","nombre":"Papa Blanca","precio":1800,"unidad":"kg","activo":true},{"id":"chauchas","nombre":"Chauchas","precio":null,"unidad":"consultar","activo":false},{"id":"jengibre","nombre":"Jengibre","precio":null,"unidad":"consultar","activo":false}]},{"id":"lacteos","nombre":"Lácteos","emoji":"🧀","productos":[{"id":"queso_hilado","nombre":"Queso Hilado Cachio Cavalo","precio":8000,"unidad":"pieza","activo":true},{"id":"ricota","nombre":"Ricota","precio":12000,"unidad":"kg","activo":true},{"id":"queso_crema","nombre":"Queso Crema","precio":6000,"unidad":"1/2 kg","activo":true},{"id":"mozzarella","nombre":"Mozzarella","precio":14000,"unidad":"kg","activo":true},{"id":"leche","nombre":"Leche Pura de Vaca","precio":1500,"unidad":"lt","activo":true},{"id":"yogurt_griego","nombre":"Yogurt Griego","precio":3000,"unidad":"c/u","activo":true},{"id":"yogurt_natural","nombre":"Yogurt Natural","precio":2000,"unidad":"c/u","activo":true,"nota":"Opcional con frutilla"}]},{"id":"panaderia","nombre":"Panadería y Conservas","emoji":"🍞","productos":[{"id":"budin_banana","nombre":"Budín de Banana con Chocolate","precio":6500,"unidad":"c/u","activo":true},{"id":"pan_semillas","nombre":"Pan de Harina de Semillas","precio":9000,"unidad":"c/u","activo":true,"nota":"Harina de semillas / integral"},{"id":"pre_pizza","nombre":"Pre-pizza de Harina Integral","precio":1800,"unidad":"c/u","activo":true,"nota":"Tomate o cebolla"},{"id":"tomate_peritas_frasco","nombre":"Peritas en Frasco","precio":3800,"unidad":"1kg","activo":true},{"id":"tomate_triturado_1","nombre":"Tomate Triturado","precio":3800,"unidad":"1 litro","activo":true},{"id":"salsa_pizza","nombre":"Salsa Pizza","precio":8000,"unidad":"1L o 1/2","activo":true},{"id":"salsa_pomarola","nombre":"Salsa Pomarola","precio":8000,"unidad":"1L o 1/2","activo":true},{"id":"salsa_base","nombre":"Salsa Base","precio":8000,"unidad":"1L o 1/2","activo":true},{"id":"berenjenas_escabeche","nombre":"Berenjenas en Escabeche","precio":7000,"unidad":"frasco","activo":true}]},{"id":"miel_propolis","nombre":"Miel y Propóleo","emoji":"🍯","productos":[{"id":"pastillas_propoleo","nombre":"Pastillas de Propóleo","precio":3500,"unidad":"c/u","activo":true},{"id":"miel_propoleo","nombre":"Miel con Propóleo","precio":3200,"unidad":"c/u","activo":true},{"id":"miel_cuarto","nombre":"Miel 1/4 kg","precio":2800,"unidad":"c/u","activo":true},{"id":"miel_medio","nombre":"Miel 1/2 kg","precio":5200,"unidad":"c/u","activo":true},{"id":"miel_1kg","nombre":"Miel 1 kg","precio":10000,"unidad":"c/u","activo":true},{"id":"miel_multifloral","nombre":"Miel Multifloral Chaco","precio":13000,"unidad":"kg","activo":true,"origen":"Comunidad Terapéutica El Cruce, Chaco Impenetrable"}]},{"id":"dulces","nombre":"Dulces y Mermeladas","emoji":"🫙","productos":[{"id":"dulce_durazno","nombre":"Dulce de Durazno","precio":4000,"unidad":"frasco","activo":true},{"id":"dulce_frutos_rojos","nombre":"Dulce de Frutos Rojos","precio":7000,"unidad":"frasco","activo":true},{"id":"frutillas_almibar","nombre":"Frutillas en Almíbar","precio":7000,"unidad":"frasco","activo":true},{"id":"dulce_frutilla","nombre":"Dulce de Frutilla","precio":7000,"unidad":"frasco","activo":true},{"id":"dulce_naranja","nombre":"Dulce de Naranja","precio":4000,"unidad":"frasco","activo":true},{"id":"dulce_tomate","nombre":"Dulce de Tomate","precio":4000,"unidad":"frasco","activo":true},{"id":"dulce_higo","nombre":"Dulce de Higo","precio":5000,"unidad":"frasco","activo":true},{"id":"higos_almibar","nombre":"Higos en Almíbar","precio":7000,"unidad":"frasco","activo":true}]},{"id":"almacen","nombre":"Almacén","emoji":"🛒","productos":[{"id":"huevos_campo","nombre":"Huevos de Campo","precio":11000,"unidad":"docena","activo":true,"nota":"Multicolores o color"},{"id":"yerba_orambae","nombre":"Yerba Orambaé","precio":4000,"unidad":"1kg","activo":true},{"id":"yerba_mate","nombre":"Yerba Mate Grapia","precio":2800,"unidad":"1/2kg","activo":true},{"id":"azucar_mascabo","nombre":"Azúcar Mascabo","precio":4000,"unidad":"kg","activo":true,"origen":"Doña Dominga"},{"id":"aceite_oliva","nombre":"Aceite de Oliva Agroecológico","precio":110000,"unidad":"5L","activo":true,"origen":"Coop. Cuchiyaco"},{"id":"fideos_integrales","nombre":"Fideos Integrales","precio":6000,"unidad":"paq","activo":true,"origen":"La Permanencia"},{"id":"harina_integral","nombre":"Harina Integral","precio":2800,"unidad":"kg","activo":true,"origen":"La Permanencia"}]},{"id":"carnes","nombre":"Carnes","emoji":"🥩","productos":[{"id":"pollo_campo","nombre":"Pollo de Campo","precio":null,"unidad":"consultar","activo":true},{"id":"pollo_parrillero","nombre":"Pollo Parrillero","precio":null,"unidad":"consultar","activo":true,"origen":"Pehuén"},{"id":"cerdo_kg","nombre":"Carne de Cerdo","precio":10000,"unidad":"kg","activo":true},{"id":"pechito_cerdo","nombre":"Pechito de Cerdo","precio":10000,"unidad":"kg","activo":true},{"id":"asado_cerdo","nombre":"Asado de Cerdo","precio":10000,"unidad":"kg","activo":true},{"id":"paleta_cerdo","nombre":"Paleta de Cerdo Feteada","precio":10000,"unidad":"kg","activo":true},{"id":"grasa_cerdo","nombre":"Grasa de Cerdo","precio":6000,"unidad":"kg","activo":true},{"id":"lechon_mitades","nombre":"Lechón por Mitades","precio":12000,"unidad":"kg","activo":true},{"id":"lechon_cuartos","nombre":"Lechón en Cuartos","precio":12000,"unidad":"kg","activo":true},{"id":"jamon_feteado","nombre":"Jamón Feteado","precio":null,"unidad":"consultar","activo":false},{"id":"costillitas_cerdo","nombre":"Costillitas de Cerdo","precio":null,"unidad":"consultar","activo":false},{"id":"carne_vacuna","nombre":"Carne Vacuna","precio":null,"unidad":"consultar","activo":false}]}]};
+
+// ── Estado del pedido ──
+const pedido = {};
+
+function formatPrecio(n) {
+  if (!n) return null;
+  return '$' + n.toLocaleString('es-AR');
+}
+
+function iniciar(data) {
+  const contenedor = document.getElementById('catalogo');
+  data.categorias.forEach(cat => {
+    const productosActivos = cat.productos.filter(p => p.activo);
+    if (!productosActivos.length) return;
+
+    const seccion = document.createElement('div');
+
+    const titulo = document.createElement('div');
+    titulo.className = 'categoria-titulo abierta';
+    titulo.innerHTML = `${cat.emoji} ${cat.nombre} <span class="flecha">▼</span>`;
+    titulo.addEventListener('click', () => {
+      titulo.classList.toggle('abierta');
+      lista.classList.toggle('visible');
+    });
+
+    const lista = document.createElement('div');
+    lista.className = 'productos-lista visible';
+
+    productosActivos.forEach(prod => {
+      const item = document.createElement('div');
+      item.className = 'producto-item';
+      item.id = 'item-' + prod.id;
+
+      const precioTexto = prod.precio ? formatPrecio(prod.precio) + ' / ' + prod.unidad : '—';
+      const notaHtml = prod.nota ? `<span class="producto-nota">${prod.nota}</span>` : '';
+      const consultarHtml = !prod.precio ? `<span class="badge-consultar">a consultar</span>` : '';
+
+      item.innerHTML = `
+        <div class="producto-info">
+          <div class="producto-nombre">${prod.nombre} ${consultarHtml}</div>
+          <div class="producto-precio">${precioTexto}</div>
+          ${notaHtml}
+        </div>
+        <div class="stepper">
+          <button onclick="cambiarCantidad('${prod.id}', -1)" aria-label="Menos">−</button>
+          <input type="number" min="0" value="0" id="cant-${prod.id}"
+            onchange="setCantidad('${prod.id}', this.value)" />
+          <button onclick="cambiarCantidad('${prod.id}', 1)" aria-label="Más">+</button>
+        </div>
+      `;
+      lista.appendChild(item);
+    });
+
+    seccion.appendChild(titulo);
+    seccion.appendChild(lista);
+    contenedor.appendChild(seccion);
+  });
+}
+
+function cambiarCantidad(id, delta) {
+  const input = document.getElementById('cant-' + id);
+  const nuevo = Math.max(0, (parseInt(input.value) || 0) + delta);
+  input.value = nuevo;
+  actualizarPedido(id, nuevo);
+}
+
+function setCantidad(id, val) {
+  const nuevo = Math.max(0, parseInt(val) || 0);
+  document.getElementById('cant-' + id).value = nuevo;
+  actualizarPedido(id, nuevo);
+}
+
+function actualizarPedido(id, cantidad) {
+  if (cantidad > 0) {
+    pedido[id] = cantidad;
+    document.getElementById('item-' + id)?.classList.add('tiene-cantidad');
+  } else {
+    delete pedido[id];
+    document.getElementById('item-' + id)?.classList.remove('tiene-cantidad');
+  }
+  actualizarResumen();
+}
+
+function actualizarResumen() {
+  const total = calcularTotal();
+  const nItems = Object.keys(pedido).length;
+  document.getElementById('totalMonto').textContent = formatPrecio(total) || '$0';
+  document.getElementById('badgeItems').textContent = nItems;
+  const bar = document.getElementById('resumenBar');
+  nItems > 0 ? bar.classList.add('visible') : bar.classList.remove('visible');
+}
+
+function calcularTotal() {
+  let t = 0;
+  for (const [id, cant] of Object.entries(pedido)) {
+    const prod = buscarProducto(id);
+    if (prod?.precio) t += prod.precio * cant;
+  }
+  return t;
+}
+
+function buscarProducto(id) {
+  for (const cat of DATA.categorias) {
+    const p = cat.productos.find(p => p.id === id);
+    if (p) return p;
+  }
+  return null;
+}
+
+function construirTexto() {
+  const nombre = document.getElementById('nombre').value.trim() || '(sin nombre)';
+  const tel = document.getElementById('telefono').value.trim();
+  const notas = document.getElementById('notas').value.trim();
+
+  let lineas = [`🌿 *PEDIDO PACHAMAMA CULIPARRI*`];
+  lineas.push(`👤 ${nombre}${tel ? ' · ' + tel : ''}`);
+  lineas.push('');
+
+  let totalCon = 0, sinPrecio = [];
+  for (const [id, cant] of Object.entries(pedido)) {
+    const prod = buscarProducto(id);
+    if (!prod) continue;
+    if (prod.precio) {
+      const sub = prod.precio * cant;
+      totalCon += sub;
+      lineas.push(`• ${prod.nombre} — ${cant} ${prod.unidad} → ${formatPrecio(sub)}`);
+    } else {
+      sinPrecio.push(`• ${prod.nombre} — ${cant} ${prod.unidad} (a consultar)`);
+    }
+  }
+  if (sinPrecio.length) {
+    lineas.push('');
+    lineas.push('_A consultar precio:_');
+    sinPrecio.forEach(l => lineas.push(l));
+  }
+  lineas.push('');
+  lineas.push(`💰 *Total estimado: ${formatPrecio(totalCon)}*`);
+  if (notas) lineas.push(`📝 Nota: ${notas}`);
+  lineas.push('');
+  lineas.push('_Pedido realizado por pachamama-culiparri.github.io_');
+  return lineas.join('\n');
+}
+
+function abrirModal() {
+  if (!Object.keys(pedido).length) { alert('¡Agregá al menos un producto!'); return; }
+  const lista = document.getElementById('listaResumen');
+  lista.innerHTML = '';
+  for (const [id, cant] of Object.entries(pedido)) {
+    const prod = buscarProducto(id);
+    if (!prod) continue;
+    const sub = prod.precio ? formatPrecio(prod.precio * cant) : 'a consultar';
+    const div = document.createElement('div');
+    div.className = 'resumen-item';
+    div.innerHTML = `<span class="ri-nombre">${prod.nombre}</span><span class="ri-cant">${cant} ${prod.unidad}</span><span class="ri-subtotal">${sub}</span>`;
+    lista.appendChild(div);
+  }
+  document.getElementById('totalFinal').textContent = formatPrecio(calcularTotal()) || '$0';
+  document.getElementById('overlay').classList.add('visible');
+}
+
+function cerrarModal() { document.getElementById('overlay').classList.remove('visible'); }
+function cerrarModalSiFuera(e) { if (e.target === document.getElementById('overlay')) cerrarModal(); }
+
+function enviarWhatsApp() {
+  if (!validarDatos()) return;
+  const texto = construirTexto();
+  const tel = DATA.negocio.telefono;
+  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`, '_blank');
+}
+
+function enviarEmail() {
+  if (!validarDatos()) return;
+  const texto = construirTexto();
+  const asunto = `Pedido Pachamama - ${document.getElementById('nombre').value}`;
+  window.location.href = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto)}`;
+}
+
+function validarDatos() {
+  const nombre = document.getElementById('nombre').value.trim();
+  if (!nombre) { alert('Por favor ingresá tu nombre'); document.getElementById('nombre').focus(); return false; }
+  return true;
+}
+
+// Iniciar
+iniciar(DATA);
+</script>
+</body>
+</html>

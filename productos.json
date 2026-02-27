@@ -1,0 +1,163 @@
+{
+  "negocio": {
+    "nombre": "Productos Agroecológicos Pachamama Culiparri",
+    "direccion": "Ombú 700, Barrio La Garita, Cañuelas",
+    "telefono": "2227519360",
+    "cierre_pedido": "Jueves 12hs",
+    "retiro": "Sábado 10-18hs y Domingo 10-13hs",
+    "contacto": "Rodrigo"
+  },
+  "categorias": [
+    {
+      "id": "frutas",
+      "nombre": "Frutas de Estación",
+      "emoji": "🍎",
+      "productos": [
+        { "id": "banana", "nombre": "Banana", "precio": 3600, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "naranja", "nombre": "Naranja", "precio": 2400, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "melon_rocio", "nombre": "Melón Rocío de Miel", "precio": null, "unidad": "consultar", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "melon_rosado", "nombre": "Melón Rosado", "precio": null, "unidad": "consultar", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "sandia", "nombre": "Sandía", "precio": null, "unidad": "consultar", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "pera", "nombre": "Pera", "precio": 2800, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "manzana_gala", "nombre": "Manzana Gala", "precio": 3000, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "manzana_verde", "nombre": "Manzana Verde", "precio": 3500, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "uva_rosada", "nombre": "Uva Rosada", "precio": 4000, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "palta_silvestre", "nombre": "Palta Silvestre", "precio": 5000, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "frutilla", "nombre": "Frutilla Fresca", "precio": 8000, "unidad": "kg", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "durazno", "nombre": "Durazno", "precio": 4000, "unidad": "kg", "activo": true, "origen": "Alta Red" },
+        { "id": "brocoli", "nombre": "Brócoli", "precio": 2500, "unidad": "cabeza grande", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "batata_morada", "nombre": "Batata Morada", "precio": 1800, "unidad": "kg", "activo": true, "origen": "Alta Red" }
+      ]
+    },
+    {
+      "id": "verduras",
+      "nombre": "Verduras y Hortalizas",
+      "emoji": "🥦",
+      "productos": [
+        { "id": "berenjena", "nombre": "Berenjena", "precio": 1500, "unidad": "kg", "activo": true, "nota": "Consultar por cajón" },
+        { "id": "tomate", "nombre": "Tomate", "precio": 2500, "unidad": "kg", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "cherri_perita", "nombre": "Cherry Perita", "precio": 3000, "unidad": "kg", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "pepino", "nombre": "Pepino", "precio": 1000, "unidad": "kg", "activo": true, "origen": "Colonia Papa Francisco" },
+        { "id": "kale", "nombre": "Kale", "precio": 1500, "unidad": "paq", "activo": true },
+        { "id": "acelga", "nombre": "Acelga", "precio": 1000, "unidad": "paq", "activo": true },
+        { "id": "rucula", "nombre": "Rúcula", "precio": 800, "unidad": "paq", "activo": true },
+        { "id": "lechuga", "nombre": "Lechuga", "precio": 1000, "unidad": "paq", "activo": true },
+        { "id": "puerro", "nombre": "Puerro", "precio": 5000, "unidad": "kg", "activo": true },
+        { "id": "verdeo", "nombre": "Verdeo", "precio": 5000, "unidad": "kg", "activo": true },
+        { "id": "repollo_blanco", "nombre": "Repollo Blanco", "precio": 1800, "unidad": "c/u", "activo": true },
+        { "id": "repollo_colorado", "nombre": "Repollo Colorado", "precio": null, "unidad": "consultar", "activo": false },
+        { "id": "morron_verde", "nombre": "Morrón Verde", "precio": 2500, "unidad": "kg", "activo": true },
+        { "id": "morron_rojo", "nombre": "Morrón Rojo", "precio": 3800, "unidad": "kg", "activo": true },
+        { "id": "choclo", "nombre": "Choclo", "precio": 1000, "unidad": "c/u", "activo": true },
+        { "id": "zapallito_verde", "nombre": "Zapallito Verde", "precio": 1000, "unidad": "kg", "activo": true },
+        { "id": "zapallito_zukini", "nombre": "Zapallito Zukini", "precio": 15000, "unidad": "kg", "activo": true },
+        { "id": "zapallo_anco", "nombre": "Zapallo Anco", "precio": 1800, "unidad": "kg", "activo": true },
+        { "id": "zanahoria", "nombre": "Zanahoria", "precio": 1500, "unidad": "kg", "activo": true },
+        { "id": "remolacha", "nombre": "Remolacha", "precio": 1500, "unidad": "paq", "activo": true },
+        { "id": "radicheta", "nombre": "Radicheta", "precio": 800, "unidad": "paq", "activo": true },
+        { "id": "albahaca", "nombre": "Albahaca", "precio": 20000, "unidad": "paq", "activo": true },
+        { "id": "ajo", "nombre": "Ajo", "precio": 800, "unidad": "cab", "activo": true },
+        { "id": "perejil", "nombre": "Perejil", "precio": 500, "unidad": "paq", "activo": true },
+        { "id": "batatin_boniato", "nombre": "Batatín Boniato", "precio": 1200, "unidad": "kg", "activo": true },
+        { "id": "cabutia", "nombre": "Cabutia", "precio": 1800, "unidad": "kg", "activo": true },
+        { "id": "cebolla_morada", "nombre": "Cebolla Morada", "precio": 2400, "unidad": "kg", "activo": true },
+        { "id": "cebolla_cobriza", "nombre": "Cebolla Cobriza", "precio": 1200, "unidad": "kg", "activo": true },
+        { "id": "papa_colorada", "nombre": "Papa Colorada", "precio": 2000, "unidad": "kg", "activo": true },
+        { "id": "papa_blanca", "nombre": "Papa Blanca", "precio": 1800, "unidad": "kg", "activo": true },
+        { "id": "chauchas", "nombre": "Chauchas", "precio": null, "unidad": "consultar", "activo": false },
+        { "id": "jengibre", "nombre": "Jengibre", "precio": null, "unidad": "consultar", "activo": false }
+      ]
+    },
+    {
+      "id": "lacteos",
+      "nombre": "Lácteos",
+      "emoji": "🧀",
+      "productos": [
+        { "id": "queso_hilado", "nombre": "Queso Hilado Cachio Cavalo", "precio": 8000, "unidad": "pieza", "activo": true },
+        { "id": "ricota", "nombre": "Ricota", "precio": 12000, "unidad": "kg", "activo": true },
+        { "id": "queso_crema", "nombre": "Queso Crema", "precio": 6000, "unidad": "1/2 kg", "activo": true },
+        { "id": "mozzarella", "nombre": "Mozzarella", "precio": 14000, "unidad": "kg", "activo": true },
+        { "id": "leche", "nombre": "Leche Pura de Vaca", "precio": 1500, "unidad": "lt", "activo": true },
+        { "id": "yogurt_griego", "nombre": "Yogurt Griego", "precio": 3000, "unidad": "c/u", "activo": true },
+        { "id": "yogurt_natural", "nombre": "Yogurt Natural", "precio": 2000, "unidad": "c/u", "activo": true, "nota": "Opcional con frutilla" }
+      ]
+    },
+    {
+      "id": "panaderia",
+      "nombre": "Panadería y Conservas",
+      "emoji": "🍞",
+      "productos": [
+        { "id": "budin_banana", "nombre": "Budín de Banana con Chocolate", "precio": 6500, "unidad": "c/u", "activo": true },
+        { "id": "pan_semillas", "nombre": "Pan de Harina de Semillas", "precio": 9000, "unidad": "c/u", "activo": true, "nota": "Harina de semillas / integral" },
+        { "id": "pre_pizza", "nombre": "Pre-pizza de Harina Integral", "precio": 1800, "unidad": "c/u", "activo": true, "nota": "Tomate o cebolla" },
+        { "id": "tomate_peritas_frasco", "nombre": "Peritas en Frasco", "precio": 3800, "unidad": "1kg", "activo": true },
+        { "id": "tomate_triturado_1", "nombre": "Tomate Triturado", "precio": 3800, "unidad": "1 litro", "activo": true },
+        { "id": "salsa_pizza", "nombre": "Salsa Pizza", "precio": 8000, "unidad": "1L o 1/2", "activo": true },
+        { "id": "salsa_pomarola", "nombre": "Salsa Pomarola", "precio": 8000, "unidad": "1L o 1/2", "activo": true },
+        { "id": "salsa_base", "nombre": "Salsa Base", "precio": 8000, "unidad": "1L o 1/2", "activo": true },
+        { "id": "berenjenas_escabeche", "nombre": "Berenjenas en Escabeche", "precio": 7000, "unidad": "frasco", "activo": true }
+      ]
+    },
+    {
+      "id": "miel_propolis",
+      "nombre": "Miel y Propóleo",
+      "emoji": "🍯",
+      "productos": [
+        { "id": "pastillas_propoleo", "nombre": "Pastillas de Propóleo", "precio": 3500, "unidad": "c/u", "activo": true },
+        { "id": "miel_propoleo", "nombre": "Miel con Propóleo", "precio": 3200, "unidad": "c/u", "activo": true },
+        { "id": "miel_cuarto", "nombre": "Miel 1/4 kg", "precio": 2800, "unidad": "c/u", "activo": true },
+        { "id": "miel_medio", "nombre": "Miel 1/2 kg", "precio": 5200, "unidad": "c/u", "activo": true },
+        { "id": "miel_1kg", "nombre": "Miel 1 kg", "precio": 10000, "unidad": "c/u", "activo": true },
+        { "id": "miel_multifloral", "nombre": "Miel Multifloral Chaco", "precio": 13000, "unidad": "kg", "activo": true, "origen": "Comunidad Terapéutica El Cruce, Chaco Impenetrable" }
+      ]
+    },
+    {
+      "id": "dulces",
+      "nombre": "Dulces y Mermeladas",
+      "emoji": "🫙",
+      "productos": [
+        { "id": "dulce_durazno", "nombre": "Dulce de Durazno", "precio": 4000, "unidad": "frasco", "activo": true },
+        { "id": "dulce_frutos_rojos", "nombre": "Dulce de Frutos Rojos", "precio": 7000, "unidad": "frasco", "activo": true },
+        { "id": "frutillas_almibar", "nombre": "Frutillas en Almíbar", "precio": 7000, "unidad": "frasco", "activo": true },
+        { "id": "dulce_frutilla", "nombre": "Dulce de Frutilla", "precio": 7000, "unidad": "frasco", "activo": true },
+        { "id": "dulce_naranja", "nombre": "Dulce de Naranja", "precio": 4000, "unidad": "frasco", "activo": true },
+        { "id": "dulce_tomate", "nombre": "Dulce de Tomate", "precio": 4000, "unidad": "frasco", "activo": true },
+        { "id": "dulce_higo", "nombre": "Dulce de Higo", "precio": 5000, "unidad": "frasco", "activo": true },
+        { "id": "higos_almibar", "nombre": "Higos en Almíbar", "precio": 7000, "unidad": "frasco", "activo": true }
+      ]
+    },
+    {
+      "id": "almacen",
+      "nombre": "Almacén",
+      "emoji": "🛒",
+      "productos": [
+        { "id": "huevos_campo", "nombre": "Huevos de Campo", "precio": 11000, "unidad": "docena", "activo": true, "nota": "Multicolores o color" },
+        { "id": "yerba_orambae", "nombre": "Yerba Orambaé", "precio": 4000, "unidad": "1kg", "activo": true },
+        { "id": "yerba_mate", "nombre": "Yerba Mate Grapia", "precio": 2800, "unidad": "1/2kg", "activo": true },
+        { "id": "azucar_mascabo", "nombre": "Azúcar Mascabo", "precio": 4000, "unidad": "kg", "activo": true, "origen": "Doña Dominga" },
+        { "id": "aceite_oliva", "nombre": "Aceite de Oliva Agroecológico", "precio": 110000, "unidad": "5L", "activo": true, "origen": "Coop. Cuchiyaco" },
+        { "id": "fideos_integrales", "nombre": "Fideos Integrales", "precio": 6000, "unidad": "paq", "activo": true, "origen": "La Permanencia" },
+        { "id": "harina_integral", "nombre": "Harina Integral", "precio": 2800, "unidad": "kg", "activo": true, "origen": "La Permanencia" }
+      ]
+    },
+    {
+      "id": "carnes",
+      "nombre": "Carnes",
+      "emoji": "🥩",
+      "productos": [
+        { "id": "pollo_campo", "nombre": "Pollo de Campo", "precio": null, "unidad": "consultar", "activo": true },
+        { "id": "pollo_parrillero", "nombre": "Pollo Parrillero", "precio": null, "unidad": "consultar", "activo": true, "origen": "Pehuén" },
+        { "id": "cerdo_kg", "nombre": "Carne de Cerdo", "precio": 10000, "unidad": "kg", "activo": true },
+        { "id": "pechito_cerdo", "nombre": "Pechito de Cerdo", "precio": 10000, "unidad": "kg", "activo": true },
+        { "id": "asado_cerdo", "nombre": "Asado de Cerdo", "precio": 10000, "unidad": "kg", "activo": true },
+        { "id": "paleta_cerdo", "nombre": "Paleta de Cerdo Feteada", "precio": 10000, "unidad": "kg", "activo": true },
+        { "id": "grasa_cerdo", "nombre": "Grasa de Cerdo", "precio": 6000, "unidad": "kg", "activo": true },
+        { "id": "lechon_mitades", "nombre": "Lechón por Mitades", "precio": 12000, "unidad": "kg", "activo": true },
+        { "id": "lechon_cuartos", "nombre": "Lechón en Cuartos", "precio": 12000, "unidad": "kg", "activo": true },
+        { "id": "jamon_feteado", "nombre": "Jamón Feteado", "precio": null, "unidad": "consultar", "activo": false },
+        { "id": "costillitas_cerdo", "nombre": "Costillitas de Cerdo", "precio": null, "unidad": "consultar", "activo": false },
+        { "id": "carne_vacuna", "nombre": "Carne Vacuna", "precio": null, "unidad": "consultar", "activo": false }
+      ]
+    }
+  ]
+}
